@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operation Scheduler - Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Admin Panel</div>
+    <nav>
+      <button id="toUser" class="link-button">User View</button>
+      <button id="logoutBtn" class="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Entities</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="doctors">Doctors</button>
+        <button class="tab" data-tab="patients">Patients</button>
+        <button class="tab" data-tab="ots">Operating Rooms</button>
+        <div style="flex:1"></div>
+        <button id="seedBtn" class="button" title="Insert sample Doctors/Patients/OTs">Quick Seed</button>
+      </div>
+      <div id="tabContent" class="tab-content"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Surgery Scheduler</h2>
+      <form id="surgeryForm" class="grid">
+        <div>
+          <label for="patientId">Patient</label>
+          <select id="patientId" required></select>
+        </div>
+        <div>
+          <label for="doctorId">Doctor</label>
+          <select id="doctorId" required></select>
+        </div>
+        <div>
+          <label for="anesthesiologistId">Anesthesiologist</label>
+          <select id="anesthesiologistId"></select>
+        </div>
+        <div>
+          <label for="otId">Operating Room</label>
+          <select id="otId" required></select>
+        </div>
+        <div>
+          <label for="scheduledAt">Date & Time</label>
+          <input type="datetime-local" id="scheduledAt" required />
+        </div>
+        <div>
+          <label for="durationMin">Duration (min)</label>
+          <input type="number" id="durationMin" min="0" value="60" />
+        </div>
+        <div>
+          <label for="anesthesiaType">Anesthesia Type</label>
+          <input type="text" id="anesthesiaType" />
+        </div>
+        <div>
+          <label for="nurses">Nurses (comma-separated)</label>
+          <input type="text" id="nurses" placeholder="nurse1,nurse2" />
+        </div>
+        <div>
+          <label for="assistants">Assistants (comma-separated)</label>
+          <input type="text" id="assistants" placeholder="assistant1,assistant2" />
+        </div>
+        <div>
+          <label for="instruments">Instruments</label>
+          <input type="text" id="instruments" placeholder="scalpel,forceps" />
+        </div>
+        <div>
+          <label for="materials">Materials</label>
+          <input type="text" id="materials" placeholder="gauze,sutures" />
+        </div>
+        <div>
+          <label>
+            <input type="checkbox" id="emergency" /> Emergency
+          </label>
+        </div>
+        <div>
+          <label for="priority">Priority (higher first)</label>
+          <input type="number" id="priority" value="1" />
+        </div>
+        <div class="full">
+          <label for="remarks">Remarks</label>
+          <textarea id="remarks" rows="2"></textarea>
+        </div>
+        <div class="full">
+          <button type="submit" class="button primary">Save Surgery</button>
+          <button type="button" id="resetForm" class="button">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Schedule</h2>
+      <div class="grid">
+        <div>
+          <label for="adminDateFrom">From</label>
+          <input type="date" id="adminDateFrom" />
+        </div>
+        <div>
+          <label for="adminDateTo">To</label>
+          <input type="date" id="adminDateTo" />
+        </div>
+        <div>
+          <button id="adminApplyFilters" class="button">Apply</button>
+        </div>
+      </div>
+      <div id="adminScheduleList" class="list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Attach Operative Report</h2>
+      <div class="grid">
+        <div>
+          <label for="reportSurgeryId">Surgery</label>
+          <select id="reportSurgeryId"></select>
+        </div>
+        <div>
+          <input type="file" id="reportFile" />
+        </div>
+        <div>
+          <button id="uploadReportBtn" class="button">Upload</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="logger.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
+

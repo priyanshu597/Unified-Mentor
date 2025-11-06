@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operation Scheduler - User</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Hospital Operation Scheduler</div>
+    <nav>
+      <button id="toAdmin" class="link-button">Admin</button>
+      <button id="logoutBtn" class="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Filters</h2>
+      <div class="grid">
+        <div>
+          <label for="dateFrom">From</label>
+          <input type="date" id="dateFrom" />
+        </div>
+        <div>
+          <label for="dateTo">To</label>
+          <input type="date" id="dateTo" />
+        </div>
+        <div>
+          <label for="doctorFilter">Doctor</label>
+          <select id="doctorFilter"></select>
+        </div>
+        <div>
+          <label for="otFilter">Operating Room</label>
+          <select id="otFilter"></select>
+        </div>
+        <div>
+          <label>
+            <input type="checkbox" id="onlyEmergency" /> Emergency only
+          </label>
+        </div>
+      </div>
+      <button id="applyFilters" class="button">Apply</button>
+    </section>
+
+    <section class="panel">
+      <h2>Surgical Schedule</h2>
+      <div id="scheduleList" class="list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Notifications</h2>
+      <ul id="notificationsList" class="notifications"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="logger.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+

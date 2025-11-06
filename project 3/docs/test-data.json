@@ -1,0 +1,45 @@
+{
+  "doctors": [
+    { "name": "Dr. A. Sharma", "specialization": "General Surgery" },
+    { "name": "Dr. B. Rao", "specialization": "Orthopedics" }
+  ],
+  "patients": [
+    { "name": "Rohan Gupta", "mrn": "MRN001" },
+    { "name": "Anita Desai", "mrn": "MRN002" }
+  ],
+  "operatingRooms": [
+    { "name": "OT-1" },
+    { "name": "OT-2" }
+  ],
+  "surgeries": [
+    {
+      "doctorId": "<doctor-id-1>",
+      "patientId": "<patient-id-1>",
+      "otId": "<ot-id-1>",
+      "scheduledAt": "2025-11-06T10:00:00",
+      "durationMin": 90,
+      "status": "scheduled",
+      "anesthesiaType": "General",
+      "personnel": { "nurses": ["nurse1"], "assistants": ["assistant1"] },
+      "resources": { "instruments": ["scalpel"], "materials": ["gauze"] },
+      "emergency": false,
+      "priority": 1,
+      "remarks": "Routine appendectomy"
+    },
+    {
+      "doctorId": "<doctor-id-2>",
+      "patientId": "<patient-id-2>",
+      "otId": "<ot-id-2>",
+      "scheduledAt": "2025-11-06T12:30:00",
+      "durationMin": 60,
+      "status": "scheduled",
+      "anesthesiaType": "Spinal",
+      "personnel": { "nurses": ["nurse2"], "assistants": [] },
+      "resources": { "instruments": ["arthroscope"], "materials": ["sutures"] },
+      "emergency": true,
+      "priority": 5,
+      "remarks": "Emergency arthroscopy"
+    }
+  ]
+}
+
